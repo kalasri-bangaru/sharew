@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["rider", "driver"] },
+        "dateJoined": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "firstName", "lastName", "email", "role"]
+    },
+    "Ride": {
+      "title": "Ride",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "driverId": { "type": "string" },
+        "startLocation": { "type": "string" },
+        "endLocation": { "type": "string" },
+        "mileage": { "type": "number" },
+        "overheadCost": { "type": "number" },
+        "departureTime": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["scheduled", "active", "completed", "cancelled"] }
+      },
+      "required": ["id", "driverId", "startLocation", "endLocation", "departureTime"]
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/backend/entities/UserProfile" },
+      "description": "User profiles"
+    },
+    "/rides/{rideId}": {
+      "schema": { "$ref": "#/backend/entities/Ride" },
+      "description": "Ride offers"
+    }
+  }
+}
